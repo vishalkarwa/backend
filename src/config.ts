@@ -1,7 +1,4 @@
-import dotenv from 'dotenv';
-import path from 'path';
-
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+import { GROQ_API_KEY } from './secrets';
 
 export interface Settings {
   app_name: string;
@@ -22,7 +19,7 @@ export const settings: Settings = {
   app_version: "1.0.0",
   openai_api_key: process.env.OPENAI_API_KEY,
   xai_api_key: process.env.XAI_API_KEY,
-  groq_api_key: process.env.GROQ_API_KEY || process.env.OPENAI_API_KEY,
+  groq_api_key: GROQ_API_KEY || process.env.OPENAI_API_KEY,
   max_file_size: 5 * 1024 * 1024,
   allowed_extensions: [".vcf"],
   target_genes: ["CYP2D6", "CYP2C19", "CYP2C9", "VKORC1", "SLCO1B1", "TPMT", "DPYD"],
